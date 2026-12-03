@@ -18,27 +18,112 @@
             overflow-x: hidden;
         }
 
+        /* Детализированный фон */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+            overflow: hidden;
+        }
+
+        .bg-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .bg-element {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bg-element:nth-child(1) {
+            top: 10%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: #3b82f6;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            top: 20%;
+            left: 5%;
+            width: 60px;
+            height: 60px;
+            background: #60a5fa;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            animation-delay: 1s;
+        }
+
+        .bg-element:nth-child(3) {
+            bottom: 30%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: #2563eb;
+            border-radius: 50%;
+            border: 8px solid #3b82f6;
+            animation-delay: 2s;
+        }
+
+        .bg-element:nth-child(4) {
+            top: 60%;
+            left: 10%;
+            width: 70px;
+            height: 70px;
+            background: #93c5fd;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            animation-delay: 3s;
+        }
+
+        .bg-element:nth-child(5) {
+            bottom: 10%;
+            left: 20%;
+            width: 90px;
+            height: 90px;
+            background: #3b82f6;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            animation-delay: 4s;
+        }
+
+        .bg-element:nth-child(6) {
+            top: 40%;
+            right: 5%;
+            width: 50px;
+            height: 50px;
+            background: #60a5fa;
+            transform: rotate(45deg);
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
         /* Hero Section */
         .hero {
             min-height: 100vh;
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 80px 10%;
             position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
         }
 
         .hero-content {
@@ -78,7 +163,8 @@
         /* Problem Section */
         .problem {
             padding: 100px 10%;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
         }
 
         .problem h2 {
@@ -125,7 +211,8 @@
         /* How it works */
         .how-it-works {
             padding: 100px 10%;
-            background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+            background: rgba(248, 250, 252, 0.7);
+            backdrop-filter: blur(10px);
         }
 
         .how-it-works h2 {
@@ -186,7 +273,8 @@
         /* Mockup Section */
         .mockup-section {
             padding: 100px 10%;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
             text-align: center;
         }
 
@@ -354,14 +442,16 @@
         }
 
         .counter {
-            font-size: 16px;
-            opacity: 0.8;
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 600;
         }
 
         /* Comments Section */
         .comments-section {
             padding: 100px 10%;
-            background: #f8fafc;
+            background: rgba(248, 250, 252, 0.7);
+            backdrop-filter: blur(10px);
         }
 
         .comments-section h2 {
@@ -383,26 +473,31 @@
             margin: 0 auto;
         }
 
+        .comment-form input,
         .comment-form textarea {
             width: 100%;
-            min-height: 200px;
-            padding: 24px;
+            padding: 16px;
             border: 2px solid #e2e8f0;
-            border-radius: 16px;
+            border-radius: 12px;
             font-size: 16px;
             font-family: inherit;
-            resize: vertical;
-            transition: border-color 0.3s;
+            margin-bottom: 16px;
             background: white;
+            transition: border-color 0.3s;
         }
 
+        .comment-form input:focus,
         .comment-form textarea:focus {
             outline: none;
             border-color: #3b82f6;
         }
 
+        .comment-form textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
         .comment-form button {
-            margin-top: 24px;
             padding: 18px 48px;
             background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
             color: white;
@@ -499,6 +594,16 @@
 </head>
 <body>
 
+    <!-- Детализированный фон -->
+    <div class="bg-pattern">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
@@ -578,17 +683,19 @@
             <button class="btn btn-primary" onclick="handleInterest()">👍 Проект интересен</button>
             <button class="btn btn-secondary" onclick="handleBeta()">🧪 Хочу поучаствовать в бета-тестировании</button>
         </div>
-        <p class="counter" id="counter">Уже 1 247 человек считают проект интересным</p>
+        <p class="counter" id="counter">Уже <span id="count">49</span> человек считают проект интересным</p>
     </section>
 
     <!-- Comments Section -->
     <section class="comments-section">
         <h2>Оставьте комментарий</h2>
         <p>Расскажите, что вы думаете о проекте</p>
-        <div class="comment-form">
-            <textarea placeholder="Ваш комментарий..."></textarea>
-            <button onclick="handleComment()">Отправить</button>
-        </div>
+        <form class="comment-form" action="https://formspree.io/f/mppraaoj" method="POST">
+            <input type="text" name="name" placeholder="Ваше имя (необязательно)" required>
+            <input type="email" name="email" placeholder="Ваш email (необязательно)">
+            <textarea name="message" placeholder="Ваш комментарий..." required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
     </section>
 
     <!-- Footer -->
@@ -597,12 +704,14 @@
     </footer>
 
     <script>
-        let interestCount = 1247;
+        // Счётчик с localStorage
+        let interestCount = parseInt(localStorage.getItem('holdInterestCount')) || 100;
+        document.getElementById('count').textContent = interestCount;
 
         function handleInterest() {
             interestCount++;
-            document.getElementById('counter').textContent = 
-                `Уже ${interestCount.toLocaleString('ru-RU')} человек считают проект интересным`;
+            localStorage.setItem('holdInterestCount', interestCount);
+            document.getElementById('count').textContent = interestCount;
             
             // Визуальная обратная связь
             const btn = event.target;
@@ -618,18 +727,6 @@
                 alert('Спасибо! Мы свяжемся с вами по адресу: ' + email);
             } else if (email) {
                 alert('Пожалуйста, введите корректный email');
-            }
-        }
-
-        function handleComment() {
-            const textarea = document.querySelector('.comment-form textarea');
-            const comment = textarea.value.trim();
-            
-            if (comment) {
-                alert('Спасибо за ваш комментарий!');
-                textarea.value = '';
-            } else {
-                alert('Пожалуйста, напишите комментарий');
             }
         }
 
