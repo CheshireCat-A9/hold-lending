@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХОЛД (HOLD) — Пауза перед импульсивной покупкой</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 800;
+            color: #1e40af;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero-content h1 span {
+            color: #3b82f6;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            color: #475569;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            max-width: 400px;
+            filter: drop-shadow(0 20px 40px rgba(30, 64, 175, 0.2));
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 100px 10%;
+            background: #ffffff;
+        }
+
+        .problem h2 {
+            font-size: 48px;
+            color: #1e40af;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .problem-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .problem-content p {
+            font-size: 20px;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 24px 48px;
+            border-radius: 16px;
+            margin-top: 32px;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .stat-box .number {
+            font-size: 48px;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-box .label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 100px 10%;
+            background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+        }
+
+        .how-it-works h2 {
+            font-size: 48px;
+            color: #1e40af;
+            margin-bottom: 64px;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #3b82f6;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(30, 64, 175, 0.15);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .step h3 {
+            font-size: 24px;
+            color: #1e40af;
+            margin-bottom: 16px;
+        }
+
+        .step p {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* Mockup Section */
+        .mockup-section {
+            padding: 100px 10%;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .mockup-section h2 {
+            font-size: 48px;
+            color: #1e40af;
+            margin-bottom: 64px;
+        }
+
+        .mockup-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .mockup-phone {
+            width: 320px;
+            height: 640px;
+            background: #1e293b;
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(30, 64, 175, 0.3);
+            position: relative;
+        }
+
+        .mockup-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mockup-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .mockup-header h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .mockup-body {
+            padding: 30px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mockup-body p {
+            font-size: 16px;
+            color: #475569;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .mockup-amount {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1e40af;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .mockup-category {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .mockup-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .mockup-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mockup-btn-cancel {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .mockup-btn-confirm {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 10%;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 48px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            padding: 20px 48px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1e40af;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1e40af;
+        }
+
+        .counter {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            padding: 100px 10%;
+            background: #f8fafc;
+        }
+
+        .comments-section h2 {
+            font-size: 48px;
+            color: #1e40af;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .comments-section > p {
+            text-align: center;
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 48px;
+        }
+
+        .comment-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 24px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .comment-form button {
+            margin-top: 24px;
+            padding: 18px 48px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+        }
+
+        .comment-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 40px 10%;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .hero-image img {
+                max-width: 250px;
+                margin-top: 40px;
+            }
+
+            .problem h2,
+            .how-it-works h2,
+            .mockup-section h2,
+            .cta-section h2,
+            .comments-section h2 {
+                font-size: 36px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content,
+        .hero-image,
+        .step,
+        .mockup-phone {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ХОЛД <span>(HOLD)</span></h1>
+            <p>Банковский модуль, который помогает клиенту сделать паузу перед импульсивной покупкой и принять осознанное решение</p>
+        </div>
+        <div class="hero-image">
+            <img src="logo-hold.png" alt="Логотип ХОЛД">
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <h2>Знакомо?</h2>
+        <div class="problem-content">
+            <p>Вы заходите в приложение за кофе, а уходите с тремя покупками. Статистика показывает, что большинство спонтанных трат совершаются без осознанного решения.</p>
+            <p>Мы тратим деньги, о которых потом жалеем. ХОЛД помогает остановить этот цикл.</p>
+            <div class="stat-box">
+                <span class="number">40%</span>
+                <span class="label">покупок совершаются импульсивно</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <h2>Как это работает?</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Анализ поведения</h3>
+                <p>Система распознаёт паттерны, характерные для импульсивных покупок: нестандартное время, необычная сумма, подозрительная категория.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Пауза</h3>
+                <p>На экран выводится дополнительное окно подтверждения. Это даёт вам время подумать перед совершением операции.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Осознанный выбор</h3>
+                <p>Клиент подтверждает, что операция совершается обдуманно, или отменяет её. Решение всегда за вами.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mockup Section -->
+    <section class="mockup-section">
+        <h2>Так выглядит подтверждение</h2>
+        <div class="mockup-container">
+            <div class="mockup-phone">
+                <div class="mockup-screen">
+                    <div class="mockup-header">
+                        <h3>⏸ ХОЛД</h3>
+                        <p style="font-size: 14px; opacity: 0.9;">Проверка операции</p>
+                    </div>
+                    <div class="mockup-body">
+                        <p>Похоже, эта покупка может быть импульсивной</p>
+                        <div class="mockup-amount">4 500 ₽</div>
+                        <div class="mockup-category">Категория: Развлечения</div>
+                        <p style="font-size: 14px; margin-top: 20px;">Вы уверены, что хотите совершить операцию?</p>
+                        <div class="mockup-buttons">
+                            <button class="mockup-btn mockup-btn-cancel">Отменить</button>
+                            <button class="mockup-btn mockup-btn-confirm">Да, осознанно</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Поддержите проект</h2>
+        <p>Помогите нам сделать финансовую жизнь осознаннее</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="handleInterest()">👍 Проект интересен</button>
+            <button class="btn btn-secondary" onclick="handleBeta()">🧪 Хочу поучаствовать в бета-тестировании</button>
+        </div>
+        <p class="counter" id="counter">Уже 1 247 человек считают проект интересным</p>
+    </section>
+
+    <!-- Comments Section -->
+    <section class="comments-section">
+        <h2>Оставьте комментарий</h2>
+        <p>Расскажите, что вы думаете о проекте</p>
+        <div class="comment-form">
+            <textarea placeholder="Ваш комментарий..."></textarea>
+            <button onclick="handleComment()">Отправить</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ХОЛД (HOLD). Все права защищены.</p>
+    </footer>
+
+    <script>
+        let interestCount = 1247;
+
+        function handleInterest() {
+            interestCount++;
+            document.getElementById('counter').textContent = 
+                `Уже ${interestCount.toLocaleString('ru-RU')} человек считают проект интересным`;
+            
+            // Визуальная обратная связь
+            const btn = event.target;
+            btn.textContent = '✓ Спасибо!';
+            setTimeout(() => {
+                btn.textContent = '👍 Проект интересен';
+            }, 2000);
+        }
+
+        function handleBeta() {
+            const email = prompt('Введите ваш email для участия в бета-тестировании:');
+            if (email && email.includes('@')) {
+                alert('Спасибо! Мы свяжемся с вами по адресу: ' + email);
+            } else if (email) {
+                alert('Пожалуйста, введите корректный email');
+            }
+        }
+
+        function handleComment() {
+            const textarea = document.querySelector('.comment-form textarea');
+            const comment = textarea.value.trim();
+            
+            if (comment) {
+                alert('Спасибо за ваш комментарий!');
+                textarea.value = '';
+            } else {
+                alert('Пожалуйста, напишите комментарий');
+            }
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
