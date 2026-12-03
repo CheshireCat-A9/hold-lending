@@ -690,8 +690,8 @@
     <section class="comments-section">
         <h2>Оставьте комментарий</h2>
         <p>Расскажите, что вы думаете о проекте</p>
-        <form class="comment-form" action="https://formspree.io/f/mppraaoj" method="POST">
-            <input type="text" name="name" placeholder="Ваше имя (необязательно)" required>
+        <form class="comment-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <input type="text" name="name" placeholder="Ваше имя (необязательно)">
             <input type="email" name="email" placeholder="Ваш email (необязательно)">
             <textarea name="message" placeholder="Ваш комментарий..." required></textarea>
             <button type="submit">Отправить</button>
@@ -705,7 +705,7 @@
 
     <script>
         // Счётчик с localStorage
-        let interestCount = parseInt(localStorage.getItem('holdInterestCount')) || 100;
+        let interestCount = parseInt(localStorage.getItem('holdInterestCount')) || 49;
         document.getElementById('count').textContent = interestCount;
 
         function handleInterest() {
