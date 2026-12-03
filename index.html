@@ -708,17 +708,34 @@
         let interestCount = parseInt(localStorage.getItem('holdInterestCount')) || 49;
         document.getElementById('count').textContent = interestCount;
 
+        // Проверяем, голосовал ли уже пользователь
+        const hasVoted = localStorage.getItem('holdHasVoted') === 'true';
+        const interestBtn = document.querySelector('.btn-primary');
+
+        if (hasVoted) {
+            interestBtn.textContent = '✓ Вы уже проголосовали';
+            interestBtn.disabled = true;
+            interestBtn.style.opacity = '0.6';
+            interestBtn.style.cursor = 'not-allowed';
+        }
+
         function handleInterest() {
+            // Если уже голосовал — ничего не делаем
+            if (localStorage.getItem('holdHasVoted') === 'true') {
+                return;
+            }
+            
             interestCount++;
             localStorage.setItem('holdInterestCount', interestCount);
+            localStorage.setItem('holdHasVoted', 'true');
             document.getElementById('count').textContent = interestCount;
             
             // Визуальная обратная связь
             const btn = event.target;
             btn.textContent = '✓ Спасибо!';
-            setTimeout(() => {
-                btn.textContent = '👍 Проект интересен';
-            }, 2000);
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+            btn.style.cursor = 'not-allowed';
         }
 
         function handleBeta() {
